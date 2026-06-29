@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="overlay">
+    <div class="signup-box">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to continue 🔐</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="input-group">
+                <input type="text" name="username" placeholder="Username" required>
+                <span>👤</span>
+            </div>
+
+            <div class="input-group">
+                <input type="password" name="password" placeholder="Password" required>
+                <span>🔒</span>
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        {% for message in messages %}
+            <p class="error">{{ message }}</p>
+        {% endfor %}
+
+        <p class="login-link">
+            Don’t have an account?
+            <a href="{% url 'signup' %}">Sign up</a>
+        </p>
+    </div>
+</div>
+
+<!-- Background Image Slider -->
+<script>
+    const images = [
+        "{% static 'images/bg1.jpg' %}",
+        "{% static 'images/bg4.jpg' %}",
+        "{% static 'images/bg2.png' %}"
+    ];
+
+    let index = 0;
+
+    function changeBackground() {
+        document.body.style.backgroundImage = `url(${images[index]})`;
+        index = (index + 1) % images.length;
+    }
+
+    changeBackground();
+    setInterval(changeBackground, 5000);
+</script>
+
+</body>
+</html>
